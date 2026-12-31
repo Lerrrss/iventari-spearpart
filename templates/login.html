@@ -1,58 +1,211 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login | Inventaris Sparepart</title>
-  
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/css/adminlte.min.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | Inventaris Sparepart</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/css/adminlte.min.css">
+
+    <style>
+        /* BACKGROUND FOTO KAMPUS UCA */
+        body.login-page {
+            background-image:
+                linear-gradient(
+                    rgba(13, 35, 65, 0.25),
+                    rgba(13, 35, 65, 0.25)
+                ),
+                url("{{ url_for('static', filename='img/bg_ucaa.jpg') }}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            width: 380px;
+        }
+
+        /* KOLOM LOGIN */
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+        }
+
+        .login-card-body {
+            padding: 35px;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        /* LOGO DI DALAM KOLOM */
+        .login-logo {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1e3a5f;
+            font-size: 26px;
+        }
+
+        .login-logo img {
+            display: block;
+            width: 150px;
+            height: 110px;
+            object-fit: contain;
+            margin: 0 auto 15px;
+        }
+
+        .login-box-msg {
+            color: #555;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* INPUT */
+        .form-control {
+            height: 43px;
+        }
+
+        .input-group-text {
+            background: #f4f6f9;
+        }
+
+        /* TOMBOL */
+        .btn-primary {
+            background-color: #1e3a5f;
+            border-color: #1e3a5f;
+            height: 43px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: #101827;
+            border-color: #101827;
+        }
+
+        /* FOOTER */
+        .login-footer {
+            text-align: center;
+            color: #777;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 450px) {
+            .login-box {
+                width: 90%;
+            }
+
+            body.login-page {
+                background-attachment: scroll;
+            }
+        }
+    </style>
 </head>
+
 <body class="hold-transition login-page">
+
 <div class="login-box">
-  <div class="login-logo">
-    <i class="fas fa-boxes text-primary"></i><br>
-    <b>Inventaris</b> Sparepart
-  </div>
 
-  <div class="card">
-    <div class="card-body login-card-body">
-      <p class="login-box-msg">Masuk untuk memulai sesi</p>
-      <p>USERNAME : admin</p>
-        <p>PASSWORD : admin123</p>
+    <!-- KOLOM LOGIN -->
+    <div class="card">
 
-      {% with pesan = get_flashed_messages(with_categories=true) %}
-        {% for kategori, isi in pesan %}
-        <div class="alert alert-{{ 'success' if kategori == 'ok' else 'danger' }}">{{ isi }}</div>
-        {% endfor %}
-      {% endwith %}
+        <div class="card-body login-card-body">
 
-      <form method="post">
-        <div class="input-group mb-3">
-          <input type="text" name="username" class="form-control" placeholder="Username" required autofocus>
-          <div class="input-group-append">
-            <div class="input-group-text"><span class="fas fa-user"></span></div>
-          </div>
+            <!-- LOGO DAN JUDUL -->
+            <div class="login-logo">
+
+                <img src="{{ url_for('static', filename='img/logo-uca.png') }}"
+                     alt="Logo UCA">
+
+                <b>Inventaris</b> Sparepart
+
+            </div>
+
+            <p class="login-box-msg">
+                Masuk untuk memulai sesi
+            </p>
+
+            <!-- NOTIFIKASI -->
+            {% with pesan = get_flashed_messages(with_categories=true) %}
+                {% for kategori, isi in pesan %}
+                    <div class="alert alert-{{ 'success' if kategori == 'ok' else 'danger' }}">
+                        {{ isi }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- FORM LOGIN -->
+            <form method="post">
+
+                <!-- USERNAME -->
+                <div class="input-group mb-3">
+                    <input type="text"
+                           name="username"
+                           class="form-control"
+                           placeholder="Username"
+                           required
+                           autofocus>
+
+                    <div class="input-group-append">
+                        <div class="input-group-text">
+                            <span class="fas fa-user"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="input-group mb-20">
+                    <input type="password"
+                           name="password"
+                           class="form-control"
+                           placeholder="Password"
+                           required>
+
+                    <div class="input-group-append">
+                        <div class="input-group-text">
+                            <span class="fas fa-lock"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOMBOL MASUK -->
+                <div class="row">
+                    <div class="col-12">
+                        <button type="submit"
+                                class="btn btn-block"
+                                style="background-color: #14532d;
+                                       border-color: #14532d;
+                                       color: #ffffff;
+                                       height: 43px;
+                                       font-weight: 600;">
+                            <i class="fas fa-sign-in-alt mr-1"></i>
+                            Masuk
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+            <!-- FOOTER -->
+            <div class="login-footer">
+                &copy; 2026 Inventaris Sparepart Universitas Cendeki Abditama
+            </div>
+
         </div>
-        <div class="input-group mb-3">
-          <input type="password" name="password" class="form-control" placeholder="Password" required>
-          <div class="input-group-append">
-            <div class="input-group-text"><span class="fas fa-lock"></span></div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-12">
-            <button type="submit" class="btn btn-primary btn-block">Masuk</button>
-          </div>
-        </div>
-      </form>
     </div>
-  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/plugins/jquery/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/js/adminlte.min.js"></script>
+
 </body>
 </html>
