@@ -1,4 +1,3 @@
-
 import os
 import mysql.connector
 
@@ -12,14 +11,16 @@ DB_CONFIG = {
     "port": int(os.environ.get("DB_PORT", "3306")),
 }
 
-# Aktifkan SSL jika menggunakan database Aiven
-if DB_CONFIG["host"] != "localhost":
+# SSL untuk database Filess
+if DB_CONFIG["host"] not in ("localhost", "127.0.0.1"):
     DB_CONFIG.update({
-        "ssl_ca": os.path.join(
-            os.path.dirname(__file__), "ca.pem"
+        "ssl_ca": os.environ.get(
+            "SSL_CERT_FILE",
+            "/etc/ssl/certs/ca-certificates.crt"
         ),
         "ssl_verify_cert": True,
-        "ssl_verify_identity": True
+        "ssl_verify_identity": True,
+        "ssl_disabled": False
     })
 
 
